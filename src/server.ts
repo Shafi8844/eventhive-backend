@@ -1,10 +1,11 @@
-import express, { type Express, type Request, type Response } from 'express';
-import config from './config';
+import app from "./app";
+import config from "./config";
+import { initdb } from "./db";
 
-const app: Express = express();
-
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello from event hive!');
-});
-
-app.listen(config.port);
+const main =async()=>{
+    initdb();
+    app.listen(config.port,()=>{
+        console.log(`Eventhive app is running on port ${config.port}`)
+    })
+}
+main()
